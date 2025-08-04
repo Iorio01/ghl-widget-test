@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GHL Location ID Test</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 40px;
+      text-align: center;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+    #output {
+      margin-top: 30px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      background: #f1f1f1;
+      padding: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🔍 GHL Widget URL Debugger</h2>
+  <button onclick="showUrlDetails()">Show Current URL</button>
+
+  <div id="output"></div>
+
+  <script>
+    function showUrlDetails() {
+      const fullUrl = window.location.href;
+      const urlParams = new URLSearchParams(window.location.search);
+      const locationId = urlParams.get("locationId");
+
+      const output = `
+🌐 Full URL:
+${fullUrl}
+
+📍 locationId: ${locationId || '❌ Not Found'}
+      `;
+
+      document.getElementById("output").textContent = output;
+    }
+  </script>
+</body>
+</html>
